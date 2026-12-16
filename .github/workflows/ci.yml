@@ -1,0 +1,29 @@
+name: KeyGlow Homebrew Cask CI
+
+on:
+  push:
+    branches: [development, main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify-cask:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check Ruby syntax
+        run: ruby -c Casks/keyglow.rb
+
+      - name: Lint Homebrew cask style
+        run: brew style Casks/keyglow.rb
+
+      - name: Verify DMG URL and SHA-256 match
+        run: |
+          version=$(ruby -e 'puts File.read("Casks/keyglow.rb")[/version\s+"([^"]+)"/, 1]')
+          expected=$(ruby -e 'puts File.read("Casks/keyglow.rb")[/sha256\s+"([^"]+)"/, 1]')
+          url="https://keyglow-app.vercel.app/downloads/KeyGlow-${version}.dmg"
+          actual=$(curl -fsSL "$url" | shasum -a 256 | awk '{print $1}')
+          echo "Expected: $expected"
+          echo "Actual:   $actual"
+          test "$expected" = "$actual"
