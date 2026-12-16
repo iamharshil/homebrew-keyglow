@@ -7,7 +7,7 @@ cask "keyglow" do
   desc "Ambient and focus keyboard backlight controller for Apple Silicon MacBooks"
   homepage "https://keyglow-app.vercel.app"
 
-  depends_on macos: ">= :sonoma"
+  depends_on macos: :sonoma
   depends_on arch: :arm64
 
   app "KeyGlow.app"

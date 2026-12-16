@@ -5,6 +5,8 @@ Official Homebrew tap for [KeyGlow](https://keyglow-app.vercel.app) — ambient 
 ## Install
 
 ```sh
+brew tap iamharshil/keyglow
+brew trust iamharshil/keyglow
 brew install --cask --no-quarantine iamharshil/keyglow/keyglow
 ```
 
