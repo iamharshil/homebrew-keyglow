@@ -7,7 +7,7 @@ Official Homebrew tap for [KeyGlow](https://keyglow-app.vercel.app) — ambient 
 ```sh
 brew tap iamharshil/keyglow
 brew trust iamharshil/keyglow
-brew install --cask --no-quarantine iamharshil/keyglow/keyglow
+brew install --cask iamharshil/keyglow/keyglow
 ```
 
-> **Why `--no-quarantine`?** KeyGlow is currently distributed directly without a paid Apple Developer notarization certificate. Passing `--no-quarantine` avoids macOS's browser-quarantine block. If you install without it, open **System Settings → Privacy & Security → Open Anyway** once after first launch.
+On first launch, macOS may show *"Apple could not verify KeyGlow"* because the build isn't notarized through a paid Apple Developer account yet. Click **Done**, then open **System Settings → Privacy & Security → Open Anyway** once.
