@@ -5,14 +5,12 @@ cask "keyglow" do
   url "https://keyglow-app.vercel.app/downloads/KeyGlow-#{version}.dmg"
   name "KeyGlow"
   desc "Ambient and focus keyboard backlight controller for Apple Silicon MacBooks"
-  homepage "https://keyglow-app.vercel.app"
+  homepage "https://keyglow-app.vercel.app/"
 
-  depends_on macos: :sonoma
   depends_on arch: :arm64
+  depends_on macos: :sonoma
 
   app "KeyGlow.app"
 
-  zap trash: [
-    "~/Library/Preferences/dev.harsh.KeyGlow.plist",
-  ]
+  zap trash: "~/Library/Preferences/dev.harsh.KeyGlow.plist"
 end
